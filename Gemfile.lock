@@ -19,17 +19,17 @@ GEM
       bigdecimal
       rexml
     diff-lcs (2.1.0)
-    domain_name (0.7.20261117)
+    domain_name (0.7.20261223)
     drb (2.2.3)
     ffi (1.17.4-java)
     ffi-compiler (1.4.3)
       ffi (>= 1.15.5)
       rake
     hashdiff (2.0.1)
-    http (6.0.5)
+    http (6.0.6)
       http-cookie (~> 1.0)
       llhttp (~> 0.6.1)
-    http (6.0.5-java)
+    http (6.0.6-java)
       http-cookie (~> 1.0)
       llhttp-ffi (~> 0.5.1)
     http-cookie (1.1.6)
