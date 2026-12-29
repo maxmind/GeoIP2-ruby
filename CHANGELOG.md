@@ -4,6 +4,8 @@
 
 * Ruby 3.3+ is now required. If you're using Ruby 3.2, please use version
   1.7.1 of this gem.
+* The minimum version of the `http` gem is now 5.2. Earlier versions do not
+  load on Ruby 3.4 and later unless the `base64` gem is also in your bundle.
 
 ## 1.7.1 (2026-11-17)
 
