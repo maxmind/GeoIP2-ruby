@@ -383,7 +383,7 @@ ruby -Ilib:test test/test_reader.rb
 
 ### Version Requirements
 - **Ruby 3.2+** required
-- Target compatibility should match current supported Ruby versions (3.2-3.4)
+- Target compatibility should match current supported Ruby versions (3.2-4.1)
 
 ## Additional Resources
 
