@@ -3,7 +3,7 @@ PATH
   specs:
     maxmind-geoip2 (1.7.1)
       connection_pool (>= 2.2, < 4.0)
-      http (>= 4.3, < 7.0)
+      http (>= 5.2, < 7.0)
       maxmind-db (~> 1.5)
 
 GEM
@@ -125,4 +125,4 @@ DEPENDENCIES
   webmock
 
 BUNDLED WITH
-   2.6.9
+  4.1.4

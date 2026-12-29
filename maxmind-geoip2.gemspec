@@ -27,10 +27,10 @@ Gem::Specification.new do |s|
     'rubygems_mfa_required' => 'true',
     'source_code_uri' => 'https://github.com/maxmind/GeoIP2-ruby',
   }
-  s.required_ruby_version = '>= 3.2'
+  s.required_ruby_version = '>= 3.3'
 
   s.add_dependency 'connection_pool', '>= 2.2', '< 4.0'
-  s.add_dependency 'http', '>= 4.3', '< 7.0'
+  s.add_dependency 'http', '>= 5.2', '< 7.0'
   s.add_dependency 'maxmind-db', ['~> 1.5']
 
   s.add_development_dependency 'minitest'

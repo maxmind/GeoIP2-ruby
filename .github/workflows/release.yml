@@ -18,8 +18,8 @@ jobs:
     permissions:
       id-token: write
     env:
-      # Keep the bundle out of the system gems. release-gem signs the gem
-      # with an unbundled `gem exec` that sees the system gems, and the json
+      # Keep the bundle out of the system gems. RubyGems signs the gem with
+      # an unbundled `gem exec` that sees the system gems, and the json
       # version in Gemfile.lock can break the signer there.
       BUNDLE_PATH: vendor/bundle
     steps:
@@ -31,7 +31,7 @@ jobs:
       # zizmor complains that 'v1' is a ref that can be provided by both the branch and tag namespaces.
       # specify that we want the v1 branch.
       - name: Set up Ruby
-        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           ruby-version: ruby
 
@@ -39,12 +39,21 @@ jobs:
         env:
           BUNDLE_FROZEN: true
 
+      # RubyGems pushes the gem without an attestation if signing fails. Sign a
+      # test file with the same command first, so that a failure stops the job
+      # before the push.
+      - name: Check that signing works
+        run: |
+          echo test > "$RUNNER_TEMP/signing-test.txt"
+          gem exec --conservative sigstore-cli sign "$RUNNER_TEMP/signing-test.txt" \
+            --bundle "$RUNNER_TEMP/signing-test.sigstore.json"
+
       # zizmor complains that 'v1' is a ref that can be provided by both the branch and tag namespaces.
       # specify that we want the v1 branch.
       - uses: rubygems/release-gem@2654a0fe0dc39725c07fe84d7fe863a084f2424e # v1.5.0
 
-      # release-gem pushes the gem without an attestation if signing fails,
-      # and the job still passes. Fail the job so that someone notices.
+      # RubyGems pushes the gem without an attestation if signing fails, and
+      # the push still passes. Fail the job so that someone notices.
       - name: Check that RubyGems.org has an attestation
         run: |
           for gem in pkg/*.gem; do
