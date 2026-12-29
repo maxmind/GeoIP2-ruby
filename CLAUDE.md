@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 The library provides both web service clients and database readers that return strongly-typed model objects containing geographic, ISP, anonymizer, and other IP-related data.
 
 **Key Technologies:**
-- Ruby 3.2+ (uses frozen string literals and modern Ruby features)
+- Ruby 3.3+ (uses frozen string literals and modern Ruby features)
 - MaxMind DB Reader for binary database files
 - HTTP gem for web service client functionality
 - Minitest for testing
@@ -348,7 +348,7 @@ Tests fail because fixtures don't include new fields.
 
 - **RuboCop enforced** with multiple plugins (minitest, performance, rake, thread_safety)
 - **Frozen string literals** (`# frozen_string_literal: true`) in all files
-- **Target Ruby 3.2+**
+- **Target Ruby 3.3+**
 - **No metrics cops** - AbcSize, ClassLength, MethodLength disabled
 - **Trailing commas allowed** in arrays, hashes, and arguments
 - **Use `if !condition`** instead of `unless condition` (NegatedIf disabled)
@@ -382,8 +382,8 @@ ruby -Ilib:test test/test_reader.rb
 ```
 
 ### Version Requirements
-- **Ruby 3.2+** required
-- Target compatibility should match current supported Ruby versions (3.2-4.1)
+- **Ruby 3.3+** required
+- Target compatibility should match current supported Ruby versions (3.3-4.1)
 
 ## Additional Resources
 

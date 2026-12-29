@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.0
+
+* Ruby 3.3+ is now required. If you're using Ruby 3.2, please use version
+  1.7.1 of this gem.
+
 ## 1.7.1 (2026-11-17)
 
 * No code changes. This release republishes 1.7.0 with a Sigstore

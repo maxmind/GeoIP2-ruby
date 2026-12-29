@@ -347,7 +347,7 @@ client API, please see [our support page](https://support.maxmind.com/knowledge-
 
 ## Requirements
 
-This code requires Ruby version 3.2 or higher.
+This code requires Ruby version 3.3 or higher.
 
 ## Contributing
 
